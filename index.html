@@ -20,7 +20,7 @@ header.nav{position:sticky;top:0;z-index:20;background:rgba(5,10,28,.88);backdro
 .nav nav{display:flex;gap:22px;font-size:15px}
 .nav nav a{text-decoration:none;color:var(--ink)}
 .nav nav a:hover{color:var(--blue)}
-@media(max-width:560px){.nav nav a:nth-child(2){display:none}.nav nav{gap:13px;font-size:14px}}
+@media(max-width:560px){}
 
 /* hero */
 .hero{position:relative;padding:56px 0 70px;overflow:hidden}
@@ -130,14 +130,66 @@ h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.03em;line-height:1;margin:0 0
 .badges p{margin:0;font-size:14px;opacity:.8}
 @media(max-width:820px){.badges{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.badges{grid-template-columns:1fr}}
+.burger{display:none;width:44px;height:44px;border:2px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;padding:0;position:relative}
+.burger i{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:var(--navy);transition:transform .3s,opacity .2s,top .3s}
+.burger i:nth-child(1){top:14px}.burger i:nth-child(2){top:20px}.burger i:nth-child(3){top:26px}
+.nav.open .burger{border-color:var(--blue)}
+.nav.open .burger i:nth-child(1){top:20px;transform:rotate(45deg)}.nav.open .burger i:nth-child(2){opacity:0}.nav.open .burger i:nth-child(3){top:20px;transform:rotate(-45deg)}
+@media(max-width:760px){.burger{display:block}
+.nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#070e26;border-bottom:2px solid var(--blue);padding:6px 22px 14px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.nav.open nav{display:flex;animation:rise .3s ease both}
+.nav nav a{font-size:18px;font-weight:600;padding:14px 0;border-bottom:1px solid var(--line)}.nav nav a:last-child{border:0}}
+.ft{background:#030714;border-top:1px solid var(--line);padding:56px 0 0;color:var(--ink)}
+.ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:36px}
+.ft h4{margin:0 0 14px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.ft .logo{font-size:26px}.ft p{margin:10px 0 0;max-width:24em;font-size:15px}
+.ft ul{list-style:none;margin:0;padding:0}.ft li{margin:0 0 9px}
+.ft a{text-decoration:none}.ft a:hover{color:#fff}
+.ft .ct a{display:flex;align-items:center;gap:10px;padding:2px 0;word-break:break-all}
+.ft .ct span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#0d1840;border:1px solid var(--line);color:var(--blue)}
+.ft .bar{margin-top:40px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+@media(max-width:760px){.ft{padding-top:40px}.ft .cols{grid-template-columns:1fr;gap:28px}.ft p{max-width:none}
+.ft .cols>div:nth-child(2) ul{display:flex;flex-wrap:wrap;gap:8px}.ft .cols>div:nth-child(2) li{margin:0}
+.ft .cols>div:nth-child(2) a{display:block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#0b1634;font-size:15px}
+.ft .cols>div:nth-child(2) a:hover{border-color:var(--blue)}
+.ft .ct li{margin-bottom:12px}.ft .ct a{font-size:15px}
+.ft .bar{flex-direction:column;align-items:center;text-align:center;margin-top:30px}}
+#pre{position:fixed;inset:0;z-index:100;background:#050a1c;display:grid;place-items:center;text-align:center;transition:transform .8s cubic-bezier(.77,0,.18,1);animation:ph .01s 5.5s forwards;cursor:pointer}
+html:not(.js) #pre{animation-delay:0s}
+#pre.out{transform:translateY(-100%)}
+@keyframes ph{to{visibility:hidden}}
+.mk{position:relative;width:104px;height:104px;margin:0 auto 26px;display:grid;place-items:center;animation:rise .7s both}
+.mk svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.mk circle{fill:none;stroke-width:3}.mk .t{stroke:var(--line)}
+.mk .r{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;animation:ring 2.3s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+.mk span{font-weight:800;font-size:30px;letter-spacing:-.04em;color:var(--navy)}
+.pl{font-size:clamp(26px,6vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--navy);animation:rise .8s .1s both}
+.ps{margin:8px 0 34px;color:var(--blue);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:clamp(10px,2.6vw,13px);animation:rise .8s .2s both}
+.pr{display:flex;justify-content:space-between;width:min(300px,78vw);margin:0 auto;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}.pr b{color:#fff}
+.pb{width:min(300px,78vw);height:3px;background:var(--line);border-radius:3px;margin:0 auto 12px;overflow:hidden}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7fa4ff);transform:scaleX(0);transform-origin:0 50%}
+#sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:linear-gradient(90deg,#2563eb,#7fa4ff);transform:scaleX(0);transform-origin:0 50%}
+html.js body:not(.ready){overflow:hidden}
+html.js body:not(.ready) :is(.hero h1 span,.hero .hi,.hero .role,.hero .btns,.photo){animation-play-state:paused}
+.role{min-height:3.4em}.rot{color:var(--blue);font-weight:700}.caret{display:inline-block;width:2px;height:1.05em;background:var(--blue);margin-left:3px;vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(max-width:560px){.role{min-height:5.2em}}
+html.js .rv{opacity:0;translate:0 48px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .25s,box-shadow .25s,border-color .25s,background .25s,color .25s}
+html.js .rv.in{opacity:1;translate:0 0}
+.nav nav a.act{color:var(--blue)}
 footer{padding:20px;text-align:center;font-size:14px;color:var(--navy)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.body&&document.body.classList.add("ready")},5500)</script>
 </head>
 <body>
+<div id="pre"><div class="pi"><div class="mk"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="t"/><circle cx="50" cy="50" r="46" class="r"/></svg><span>ZZ</span></div><div class="pl">Mohammad Zohaib Zyan</div><div class="ps">Developer · Shopify Expert · Graphic Designer</div><div class="pb"><i></i></div><div class="pr"><span id="pt">Loading portfolio…</span><span><b id="pc">0</b>%</span></div></div></div>
+<div id="sp"></div>
 <header class="nav"><div class="wrap">
 <a class="logo" href="#top">Zohaib<b>.</b></a>
-<nav><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">My Work</a><a href="#contact">Contact</a></nav>
+<nav id="menu"><a href="#top">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#work">My Work</a><a href="#contact">Contact</a></nav>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div></header>
 
 <main id="top">
@@ -145,7 +197,7 @@ footer{padding:20px;text-align:center;font-size:14px;color:var(--navy)}
 <div>
 <p class="hi">Hi, my name is</p>
 <h1><span class="l1">Mohammad</span><span class="l2">Zohaib</span><span class="l3">Zyan.</span></h1>
-<p class="role">I build websites and Shopify stores, design graphics, and know my way around ads.</p>
+<p class="role">I build <span class="rot" id="rot">WordPress websites</span><span class="caret"></span> and design graphics, run ads and list products that sell.</p>
 <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn ghost" href="#contact">Contact me</a></div>
 </div>
 <div class="photo">
@@ -222,7 +274,14 @@ footer{padding:20px;text-align:center;font-size:14px;color:var(--navy)}
 </div></section>
 </main>
 <div id="detail" hidden></div>
-<footer><a href="#top">Home</a> · © 2026 Mohammad Zohaib Zyan</footer>
+<footer class="ft"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="#top">Zohaib<b>.</b></a><p>Developer, Shopify store builder and graphic designer. Let us build something great together.</p></div>
+<div><h4>Quick links</h4><ul><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#work">My Work</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div class="ct"><h4>Get in touch</h4><ul><li><a href="mailto:malik0090009@gmail.com"><span>✉</span>malik0090009@gmail.com</a></li><li><a href="tel:032895871114"><span>☎</span>032895871114</a></li></ul></div>
+</div>
+<div class="bar"><span>© 2026 Mohammad Zohaib Zyan. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
 <a class="up" href="#top" aria-label="Back to top">↑</a>
 <script>
 const D={"wordpress":{"t":"WordPress","intro":"WordPress powers a huge share of the web, and it is a great choice when you want a website you can update yourself. I build business websites, blogs and portfolios that look clean, load quickly and work on every screen.","does":[["Website setup","Domain and hosting connection, WordPress installation and the basic settings done properly."],["Theme customization","Colors, fonts, header and layout adjusted to match your brand, so it does not look like a default template."],["Page building","Home, About, Services, Contact and any other pages you need, with a clear content layout."],["Plugins and features","Contact forms, galleries, sliders and other useful plugins, kept to what you actually need."],["Mobile and speed","Responsive layouts and a light setup so pages open quickly on phones."],["Basic SEO","Titles, descriptions and a clean structure so search engines can understand your site."]],"for":["Businesses","Bloggers","Personal portfolios"]},"shopify":{"t":"Shopify","intro":"I create Shopify stores from the ground up and help fill them with the right products. From the design of the store to finding products worth selling and listing them properly, I handle the parts that make a store ready to sell.","does":[["Store setup","Creating the store, pages, collections, navigation, and the payment and shipping basics."],["Store design","Theme customization, banners, homepage layout and branding so the store looks trustworthy and professional."],["Product hunting","Researching products and niches, checking competition and demand, and shortlisting items worth selling."],["Product listing","Titles, descriptions, images, variants, pricing and tags added neatly so every product page is complete."],["Collections and organization","Products grouped into clear categories so customers can find things easily."],["Mobile experience","Checking the store on phone screens, since most shoppers browse on mobile."]],"for":["New store owners","Dropshipping stores","Brand stores"]},"ebay":{"t":"eBay","intro":"I also work on eBay, handling product hunting and listing. I look for products worth selling and then create complete, well-written listings so buyers can find them and understand what they are buying.","does":[["Product hunting","Finding products with demand by researching what is selling and what buyers are searching for."],["Competition and price research","Comparing similar listings and prices so your items are positioned sensibly."],["Listing creation","Adding products with the right categories, item specifics, condition and shipping details."],["Titles and keywords","Writing clear, keyword-focused titles and descriptions that help listings get found."],["Photos and presentation","Organizing and preparing product images so listings look clean and trustworthy."],["Listing optimization","Reviewing existing listings and improving their titles, details and presentation."]],"for":["eBay sellers","Resellers","Dropshippers"]},"graphic":{"t":"Graphic design","intro":"Good design makes a business look trustworthy at first glance. I design visuals for brands and online stores, from logos to social posts and ad creatives, keeping everything consistent and clean.","does":[["Logo design","Simple, memorable logos that suit your business."],["Brand look","Colors, fonts and style choices that keep all your visuals consistent."],["Social media posts","Eye-catching posts and promotional designs for Instagram, Facebook and more."],["Ad creatives","Designs made for ads, so the visual and the message work together."],["Banners and store graphics","Website banners, store visuals and promotional graphics."],["Feedback and revisions","Adjustments based on your feedback so the final design fits what you need."]],"for":["Startups","Online stores","Local businesses"]},"meta":{"t":"Meta ads","intro":"I have working knowledge of Meta Ads and use it to help businesses reach the right people on Facebook and Instagram. Because I also design, the ad creative and the campaign setup come together.","does":[["Campaign setup","Choosing the objective and structuring campaigns, ad sets and ads properly in Ads Manager."],["Audience targeting","Defining who should see your ads by location, age and interests."],["Ad creatives","Designing images and visuals made for ads, so you do not need a separate designer."],["Ad copy","Short, clear text that explains your offer and gets people to act."],["Tracking basics","Setting up the Meta Pixel so you can see what your ads are doing."],["Monitoring","Checking performance and adjusting audiences or creatives when needed."]],"for":["Online stores","Small businesses","Product launches"]},"webdev":{"t":"Web development","intro":"Beyond platforms like WordPress and Shopify, I build custom websites with HTML, CSS and JavaScript: portfolios, landing pages and business sites designed from scratch.","does":[["Custom websites","Layouts designed around your brand instead of a ready-made template."],["Landing pages","Focused single pages built to promote one product, offer or service."],["Responsive design","Pages that adjust to phones, tablets and desktops."],["Animations and polish","Subtle motion and interaction that make a site feel modern without slowing it down."],["Performance","Lightweight code so the site loads quickly, even on free hosting."],["Deployment help","Getting the finished site live on your hosting."]],"for":["Portfolios","Landing pages","Business sites"]}},P=[["Discuss","Tell me what you need, your goals and any examples you like."],["Plan","I outline the pages, products or designs and agree the scope with you."],["Build","I create it and share progress so you can give feedback."],["Deliver","Final changes, handover and launch."]];
@@ -235,6 +294,26 @@ det.innerHTML='<section class="dhero"><div class="wrap"><a class="back" href="#s
 function route(){const h=location.hash.slice(1);
 if(h.indexOf("svc-")==0&&D[h.slice(4)]){render(h.slice(4));main.hidden=true;det.hidden=false;window.scrollTo(0,0);}
 else{const was=main.hidden;main.hidden=false;det.hidden=true;if(was){const e=h&&document.getElementById(h);e?e.scrollIntoView():window.scrollTo(0,0);}}}
+const nv=document.querySelector(".nav"),bg=nv.querySelector(".burger");
+function cm(){nv.classList.remove("open");bg.setAttribute("aria-expanded","false")}
+bg.onclick=()=>bg.setAttribute("aria-expanded",nv.classList.toggle("open"));
+nv.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",cm));
+addEventListener("keydown",e=>{if(e.key=="Escape")cm()});addEventListener("resize",cm);
+const pre=document.getElementById("pre"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function done(){document.body.classList.add("ready");pre.classList.add("out");setTimeout(()=>pre.remove(),900)}
+const pc=document.getElementById("pc"),pt=document.getElementById("pt"),pf=pre.querySelector(".pb i"),t0=performance.now(),T=rm?400:2400,MS=[[0,"Loading portfolio…"],[.3,"Preparing services…"],[.6,"Setting up projects…"],[.85,"Almost ready…"]];
+(function f(t){const p=Math.min(1,(t-t0)/T),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;pc.textContent=Math.round(e*100);pf.style.transform="scaleX("+e+")";let m=MS[0][1];MS.forEach(x=>{if(e>=x[0])m=x[1]});pt.textContent=e>=1?"Welcome!":m;e<1?requestAnimationFrame(f):setTimeout(done,450)})(t0);
+const sp=document.getElementById("sp");function pg(){const m=document.documentElement.scrollHeight-innerHeight;sp.style.transform="scaleX("+(m>0?scrollY/m:0)+")"}
+addEventListener("scroll",pg,{passive:true});pg();
+const rt=document.getElementById("rot"),W=["WordPress websites","Shopify stores","custom web pages","eBay listings","brand designs","Meta ad campaigns"];let wi=0,ci=W[0].length-1,dl=false;
+function ty(){const w=W[wi];ci+=dl?-1:1;rt.textContent=w.slice(0,ci);let d=dl?35:70;if(!dl&&ci==w.length){dl=true;d=1500}else if(dl&&ci==0){dl=false;wi=(wi+1)%W.length;d=350}setTimeout(ty,d)}
+if(!rm)ty();
+if("IntersectionObserver" in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add("in");setTimeout(()=>el.style.transitionDelay="",1500);io.unobserve(el)}}),{threshold:.1,rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll("section h2,.about>div,.svc,.badges>div,.cl,.row,.sub,.cf,.contact p,.lead2,.tags,.clients,.stats").forEach(el=>{el.classList.add("rv");el.style.transitionDelay=([].indexOf.call(el.parentNode.children,el)%4)*90+"ms";io.observe(el)});
+const L={};nv.querySelectorAll("nav a").forEach(a=>L[a.getAttribute("href").slice(1)]=a);
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){for(const k in L)L[k].classList.remove("act");const a=L[e.target.dataset.n];a&&a.classList.add("act")}}),{rootMargin:"-45% 0px -50% 0px"});
+[["top",".hero"],["about","#about"],["services","#services"],["work","#work"],["contact","#contact"]].forEach(x=>{const e=document.querySelector(x[1]);if(e){e.dataset.n=x[0];so.observe(e)}})}
 addEventListener("hashchange",route);route();
 </script>
 </body>
